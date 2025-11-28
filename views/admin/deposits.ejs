@@ -1,0 +1,35 @@
+ 
+<h4 class="mb-3">إدارة الإيداعات</h4>
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>المستخدم</th><th>الخطة</th><th>المبلغ</th><th>رقم العملية</th><th>الحالة</th><th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% deposits.forEach(function(d){ %>
+        <tr>
+          <td><%= d.user_name %></td>
+          <td><%= d.plan_name %></td>
+          <td>$<%= d.amount %></td>
+          <td><%= d.tx_id || '' %></td>
+          <td>
+            <% if (d.status==='pending') { %><span class="badge bg-secondary">قيد المراجعة</span><% } %>
+            <% if (d.status==='approved') { %><span class="badge bg-success">موافق عليه</span><% } %>
+            <% if (d.status==='rejected') { %><span class="badge bg-danger">مرفوض</span><% } %>
+          </td>
+          <td class="d-flex gap-2">
+            <form method="post" action="/admin/deposits/<%= d.id %>/approve">
+              <button class="btn btn-sm btn-success" <%= d.status!=='pending' ? 'disabled' : '' %>>موافقة</button>
+            </form>
+            <form method="post" action="/admin/deposits/<%= d.id %>/reject">
+              <button class="btn btn-sm btn-danger" <%= d.status!=='pending' ? 'disabled' : '' %>>رفض</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<a class="btn btn-light" href="/admin">رجوع</a>

@@ -1,0 +1,35 @@
+ 
+<div class="row justify-content-center">
+  <div class="col-md-5">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="mb-3">تسجيل الدخول</h4>
+        <% if (error) { %>
+          <div class="alert alert-danger"><%= error %></div>
+        <% } %>
+        <form method="post" action="/login">
+          <div class="mb-3">
+            <label class="form-label">البريد الإلكتروني</label>
+            <input type="email" name="email" class="form-control" required />
+          </div>
+          <div class="mb-3">
+            <label class="form-label">كلمة المرور</label>
+            <input type="password" name="password" class="form-control" required />
+          </div>
+          <button class="btn btn-primary w-100" type="submit">دخول</button>
+        </form>
+        <div class="mt-3">ليس لديك حساب؟ <a href="/register">سجل الآن</a></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-5">
+    <div class="p-4 bg-light h-100">
+      <h5>مزايا المنصة</h5>
+      <ul>
+        <li>واجهات عربية احترافية</li>
+        <li>ست خطط بعائد يومي</li>
+        <li>إيداع وسحب يدوي مع تواصل مباشر</li>
+      </ul>
+    </div>
+  </div>
+  </div>

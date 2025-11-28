@@ -1,0 +1,48 @@
+ 
+<div class="mb-4">
+  <div id="hero" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <% if (settings.homepage_images && settings.homepage_images.length) { %>
+        <% settings.homepage_images.forEach(function(img, i){ %>
+          <div class="carousel-item <%= i===0 ? 'active' : '' %>">
+            <img src="<%= img %>" class="d-block w-100 hero-img" alt="صورة" />
+          </div>
+        <% }) %>
+      <% } else { %>
+        <div class="carousel-item active">
+          <div class="bg-secondary text-white d-flex align-items-center justify-content-center hero-placeholder">
+            <h2>فرص استثمارية في السيارات الحديثة</h2>
+          </div>
+        </div>
+      <% } %>
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">السابق</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+      <span class="visually-hidden">التالي</span>
+    </button>
+  </div>
+</div>
+
+<h3 class="mb-3">الخطط الاستثمارية</h3>
+<div class="row g-3">
+  <% plans.forEach(function(p){ %>
+    <div class="col-md-4">
+      <div class="card h-100">
+        <% if (p.image_url) { %>
+          <img src="<%= p.image_url %>" class="card-img-top" alt="الخطة" />
+        <% } %>
+        <div class="card-body">
+          <h5 class="card-title"><%= p.name %></h5>
+          <p class="card-text">قيمة الخطة: <strong>$<%= p.amount %></strong></p>
+          <p class="card-text">العائد اليومي: <strong><%= p.rate_percent %>%</strong></p>
+          <p class="text-muted">كلما ارتفعت الخطة يزيد العائد 2% تدريجياً</p>
+          <a href="/deposit/<%= p.id %>" class="btn btn-primary w-100">الاشتراك الآن</a>
+        </div>
+      </div>
+    </div>
+  <% }) %>
+</div>

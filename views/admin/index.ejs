@@ -1,0 +1,18 @@
+ 
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">ملخص الطلبات</h5>
+        <p>طلبات الإيداع قيد المراجعة: <strong><%= pendingDeposits %></strong></p>
+        <p>طلبات السحب قيد المراجعة: <strong><%= pendingWithdrawals %></strong></p>
+        <div class="d-flex gap-2 mt-2">
+          <a class="btn btn-outline-primary" href="/admin/deposits">إدارة الإيداعات</a>
+          <a class="btn btn-outline-warning" href="/admin/withdrawals">إدارة السحوبات</a>
+          <a class="btn btn-outline-success" href="/admin/plans">الخطط</a>
+          <a class="btn btn-outline-secondary" href="/admin/settings">الإعدادات</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

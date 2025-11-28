@@ -1,0 +1,30 @@
+
+<h4 class="mb-3">إعدادات التواصل والمحفظة</h4>
+<form method="post" action="/admin/settings">
+  <div class="row">
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label class="form-label">رقم واتساب (بدون +)</label>
+        <input type="text" name="whatsapp" class="form-control" value=" " placeholder="مثال: 9665xxxxxxxx" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">اسم مستخدم تيليجرام</label>
+        <input type="text" name="telegram" class="form-control" value=" " placeholder="مثال: username" />
+      </div>
+      <div class="mb-3">
+        <label class="form-label">عنوان محفظة بايننس</label>
+        <input type="text" name="binance_wallet" class="form-control" value=" " placeholder="العنوان" />
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="mb-3">
+        <label class="form-label">صور الصفحة الرئيسية (سطر لكل رابط)</label>
+        <textarea name="homepage_images" class="form-control" rows="8">%= (settings.homepage_images||[]).join('\n') %></textarea>
+      </div>
+    </div>
+  </div>
+  <div>
+    <button class="btn btn-success">حفظ</button>
+    <a class="btn btn-light" href="/admin">رجوع</a>
+  </div>
+</form>

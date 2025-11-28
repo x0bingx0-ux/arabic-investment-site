@@ -1,0 +1,30 @@
+ 
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card">
+      <div class="card-body">
+        <h4 class="mb-3">اشتراك في <%= plan.name %></h4>
+        <p>قيمة الخطة: <strong>$<%= plan.amount %></strong></p>
+        <p>عائد يومي: <strong><%= plan.rate_percent %>%</strong></p>
+        <% if (wallet) { %>
+          <div class="alert alert-info">محفظة بايننس للإيداع: <strong><%= wallet %></strong></div>
+        <% } else { %>
+          <div class="alert alert-warning">يرجى التواصل مع الإدارة للحصول على عنوان المحفظة.</div>
+        <% } %>
+        <form method="post" action="/deposit/<%= plan.id %>">
+          <div class="mb-3">
+            <label class="form-label">رقم العملية أو ملاحظة</label>
+            <input type="text" name="tx_id" class="form-control" placeholder="اختياري للمساعدة في التحقق" />
+          </div>
+          <button class="btn btn-primary">إرسال طلب الإيداع</button>
+          <a href="/dashboard" class="btn btn-light">رجوع</a>
+        </form>
+        <div class="mt-3">
+          <% if (settings.whatsapp) { %>
+            للتواصل عبر واتساب: <a href="https://wa.me/<%= settings.whatsapp %>" target="_blank">واتساب</a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

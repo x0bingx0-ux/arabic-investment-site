@@ -1,0 +1,34 @@
+ 
+<h4 class="mb-3">إدارة السحوبات</h4>
+<div class="table-responsive">
+  <table class="table">
+    <thead>
+      <tr>
+        <th>المستخدم</th><th>المبلغ</th><th>المعلومة</th><th>الحالة</th><th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% withdrawals.forEach(function(w){ %>
+        <tr>
+          <td><%= w.user_name %></td>
+          <td>$<%= w.amount %></td>
+          <td><%= w.method_info || '' %></td>
+          <td>
+            <% if (w.status==='pending') { %><span class="badge bg-secondary">قيد المراجعة</span><% } %>
+            <% if (w.status==='approved') { %><span class="badge bg-success">تم الدفع</span><% } %>
+            <% if (w.status==='rejected') { %><span class="badge bg-danger">مرفوض</span><% } %>
+          </td>
+          <td class="d-flex gap-2">
+            <form method="post" action="/admin/withdrawals/<%= w.id %>/approve">
+              <button class="btn btn-sm btn-success" <%= w.status!=='pending' ? 'disabled' : '' %>>موافقة</button>
+            </form>
+            <form method="post" action="/admin/withdrawals/<%= w.id %>/reject">
+              <button class="btn btn-sm btn-danger" <%= w.status!=='pending' ? 'disabled' : '' %>>رفض</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<a class="btn btn-light" href="/admin">رجوع</a>

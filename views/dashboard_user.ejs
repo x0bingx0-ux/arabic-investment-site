@@ -1,0 +1,111 @@
+ 
+<div class="row g-4">
+  <div class="col-lg-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">ملخص الأرباح</h5>
+        <p>إجمالي الأرباح المتراكمة: <strong>$<%= earnings.total.toFixed(2) %></strong></p>
+        <p>الرصيد المتاح للسحب: <strong class="text-success">$<%= earnings.available.toFixed(2) %></strong></p>
+      </div>
+    </div>
+    <div class="card mt-3">
+      <div class="card-body">
+        <h5 class="card-title">طلب سحب</h5>
+        <form method="post" action="/withdraw">
+          <div class="mb-2">
+            <label class="form-label">المبلغ</label>
+            <input type="number" step="0.01" min="0" max="<%= earnings.available %>" name="amount" class="form-control" required />
+          </div>
+          <div class="mb-2">
+            <label class="form-label">معلومات الطريقة أو المحفظة</label>
+            <input type="text" name="method_info" class="form-control" placeholder="مثال: عنوان محفظة بايننس" />
+          </div>
+          <button class="btn btn-warning w-100">إرسال طلب السحب</button>
+        </form>
+        <div class="mt-2">
+          <% if (settings.telegram) { %>
+            للتواصل السريع عبر تيليجرام: <a href="https://t.me/<%= settings.telegram %>" target="_blank">@<%= settings.telegram %></a>
+          <% } %>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-lg-8">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">الخطط المتاحة</h5>
+        <div class="row g-3">
+          <% plans.forEach(function(p){ %>
+            <div class="col-md-6">
+              <div class="border rounded p-3 h-100">
+                <div class="d-flex justify-content-between align-items-center">
+                  <div>
+                    <div class="fw-bold"><%= p.name %></div>
+                    <div class="text-muted">$<%= p.amount %> • <%= p.rate_percent %>% يومي</div>
+                  </div>
+                  <a href="/deposit/<%= p.id %>" class="btn btn-primary">اشتراك</a>
+                </div>
+              </div>
+            </div>
+          <% }) %>
+        </div>
+      </div>
+    </div>
+    <div class="card mt-3">
+      <div class="card-body">
+        <h5 class="card-title">طلبات الإيداع</h5>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>الخطة</th><th>المبلغ</th><th>الحالة</th><th>تاريخ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% deposits.forEach(function(d){ %>
+                <% const p = plans.find(x=>x.id===d.plan_id) %>
+                <tr>
+                  <td><%= p ? p.name : '' %></td>
+                  <td>$<%= d.amount %></td>
+                  <td>
+                    <% if (d.status==='pending') { %><span class="badge bg-secondary">قيد المراجعة</span><% } %>
+                    <% if (d.status==='approved') { %><span class="badge bg-success">موافق عليه</span><% } %>
+                    <% if (d.status==='rejected') { %><span class="badge bg-danger">مرفوض</span><% } %>
+                  </td>
+                  <td><%= new Date(d.created_at).toLocaleString('ar') %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="card mt-3">
+      <div class="card-body">
+        <h5 class="card-title">طلبات السحب</h5>
+        <div class="table-responsive">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>المبلغ</th><th>الحالة</th><th>تاريخ</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% withdrawals.forEach(function(w){ %>
+                <tr>
+                  <td>$<%= w.amount %></td>
+                  <td>
+                    <% if (w.status==='pending') { %><span class="badge bg-secondary">قيد المراجعة</span><% } %>
+                    <% if (w.status==='approved') { %><span class="badge bg-success">تم الدفع</span><% } %>
+                    <% if (w.status==='rejected') { %><span class="badge bg-danger">مرفوض</span><% } %>
+                  </td>
+                  <td><%= new Date(w.created_at).toLocaleString('ar') %></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
